@@ -1,0 +1,48 @@
+/* src/components/footer/Footer.module.css */
+
+.footer {
+  background: #0a0a0a;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.copy {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.24);
+  letter-spacing: 0.3px;
+}
+
+.socials {
+  display: flex;
+  gap: 32px;
+}
+
+.socialLink {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.28);
+  transition: color 0.2s;
+}
+.socialLink:hover { color: #fff; }
+
+.email {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.28);
+  letter-spacing: 0.4px;
+  transition: color 0.2s;
+}
+.email:hover { color: #c8a84b; }
+
+@media (max-width: 640px) {
+  .footer  { flex-direction: column; align-items: flex-start; padding: 20px 24px; }
+  .socials { gap: 20px; flex-wrap: wrap; }
+}

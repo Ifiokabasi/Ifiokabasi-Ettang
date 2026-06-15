@@ -1,0 +1,192 @@
+/* src/components/fieldnotes/BottomPanels.module.css */
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #0e0e0e;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Field Notes ── */
+.fieldNotes {
+  padding: clamp(48px, 6vw, 72px) clamp(28px, 5vw, 56px);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.fnLabel {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.32);
+  margin-bottom: 22px;
+}
+
+.fnHeading {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 400;
+  line-height: 1.18;
+  color: #fff;
+  margin-bottom: 32px;
+}
+
+/* List */
+.fnList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 28px;
+}
+
+.fnItem {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: opacity 0.2s;
+}
+.fnItem:first-child { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.fnItem:hover       { opacity: 0.72; }
+
+.fnThumb {
+  position: relative;
+  aspect-ratio: 1.2 / 1;
+  overflow: hidden;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.fnThumbImg {
+  filter: brightness(0.78);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fnItem:hover .fnThumbImg { transform: scale(1.06); }
+
+.fnText { display: flex; flex-direction: column; gap: 4px; }
+
+.fnTag {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c8a84b;
+}
+
+.fnTitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.38;
+}
+
+.fnDate {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.fnCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  margin-top: auto;
+  transition: color 0.2s, gap 0.2s;
+  width: fit-content;
+}
+.fnCta:hover { color: #fff; gap: 14px; }
+
+/* ── About Panel ── */
+.aboutPanel {
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+}
+
+.aboutBg {
+  position: absolute;
+  inset: 0;
+}
+
+.aboutImg {
+  filter: brightness(0.28);
+  transition: transform 10s ease;
+}
+.aboutPanel:hover .aboutImg { transform: scale(1.04); }
+
+.aboutOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.92) 0%,
+    rgba(10, 10, 10, 0.28) 70%
+  );
+}
+
+.aboutContent {
+  position: relative;
+  z-index: 2;
+  padding: clamp(48px, 6vw, 72px) clamp(28px, 5vw, 56px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.aboutLabel {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.32);
+  margin-bottom: 20px;
+}
+
+.aboutTitle {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.aboutDesc {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.48);
+  line-height: 1.72;
+  max-width: 300px;
+  margin-bottom: 28px;
+}
+
+.aboutLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  transition: gap 0.2s, color 0.2s;
+  width: fit-content;
+}
+.aboutLink:hover { gap: 14px; color: #c8a84b; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .wrapper       { grid-template-columns: 1fr; }
+  .fieldNotes    { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .aboutPanel    { min-height: 400px; }
+}
